@@ -1,71 +1,76 @@
 "use client";
 
-import { Calendar, Code, FileText, User, Clock } from "lucide-react";
+import {
+  Globe,
+  PenTool,
+  Megaphone,
+  Camera,
+  MapPin,
+} from "lucide-react";
 import RadialOrbitalTimeline from "@/components/ui/radial-orbital-timeline";
 
 const timelineData = [
   {
     id: 1,
-    title: "Planning",
+    title: "Web Development",
     date: "Jan 2024",
-    content: "Project planning and requirements gathering phase.",
+    content: "Building responsive websites and web applications using modern technologies.",
     category: "Planning",
-    icon: Calendar,
+    icon: Globe, // 🌐 better for web
     relatedIds: [2],
     status: "completed" as const,
-    energy: 100,
+    link: "/services/web-development",
   },
   {
     id: 2,
-    title: "Design",
+    title: "Graphic Designing",
     date: "Feb 2024",
-    content: "UI/UX design and system architecture.",
+    content: "Creating visual content including logos, banners, and UI/UX designs.",
     category: "Design",
-    icon: FileText,
+    icon: PenTool, // ✏️ design-related
     relatedIds: [1, 3],
     status: "completed" as const,
-    energy: 90,
+    link: "/services/graphic-design",
   },
   {
     id: 3,
-    title: "Development",
+    title: "Social Media Marketing",
     date: "Mar 2024",
-    content: "Core features implementation and testing.",
+    content: "Managing campaigns, creating posts, and growing audience engagement.",
     category: "Development",
-    icon: Code,
+    icon: Megaphone, // 📣 marketing
     relatedIds: [2, 4],
     status: "in-progress" as const,
-    energy: 60,
+    link: "/services/social-media-marketing",
   },
   {
     id: 4,
-    title: "Testing",
+    title: "Photography and Videography",
     date: "Apr 2024",
-    content: "User testing and bug fixes.",
+    content: "Capturing and editing photos and videos for branding and promotion.",
     category: "Testing",
-    icon: User,
+    icon: Camera, // 📷 perfect fit
     relatedIds: [3, 5],
     status: "pending" as const,
-    energy: 30,
+    link: "/services/photography",
   },
   {
     id: 5,
-    title: "Release",
+    title: "Offline Marketing",
     date: "May 2024",
-    content: "Final deployment and release.",
+    content: "Promoting services through print media, events, and local outreach.",
     category: "Release",
-    icon: Clock,
+    icon: MapPin, // 📍 offline/local marketing
     relatedIds: [4],
     status: "pending" as const,
-    energy: 10,
+    link: "/services/offline-marketing",
   },
 ];
-
 export function ServiceOrbit() {
   return (
-    <>
+    <div className="flex flex-col items-center justify-center h-full w-full py-16">
       <RadialOrbitalTimeline timelineData={timelineData} />
-    </>
+    </div>
   );
 }
 

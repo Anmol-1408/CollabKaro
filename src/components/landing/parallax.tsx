@@ -64,8 +64,11 @@ function Parallax() {
                             )}
                         />
                         <h1 className="relative text-5xl font-bold leading-tight">
-                            Agency Name Here
+                            CollabKaro
                         </h1>
+                        <p className="relative mt-6 text-lg text-muted-foreground">
+                            Your one-stop solution for all your digital needs. We specialize in web development, graphic design, social media marketing, and more. Let’s create something amazing together!
+                        </p>
                     </div>
 
                     {/* Right side image */}

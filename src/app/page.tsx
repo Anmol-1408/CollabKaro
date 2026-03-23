@@ -9,7 +9,7 @@ export default function Home() {
     <div className="flex flex-col w-full">
       {/* hero section */}
       <div className="w-full">
-        <BackgroundPaths title="Agency Name Here" />
+        <BackgroundPaths title="CollabKaro" />
       </div>
       {/* parallax section */}
       <div className="w-full">

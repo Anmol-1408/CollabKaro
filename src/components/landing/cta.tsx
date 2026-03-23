@@ -129,12 +129,11 @@ export function CTA() {
                       </h3>
                     </div>
                     <p className="mb-4 text-slate-400">
-                      Feel free to reach out to me!
+                      Feel free to reach out to us!
                     </p>
                     <div className="flex flex-wrap gap-2">
                       <Link
-                        href={"https://cal.com/aliimam/designali"}
-                        target="_blank"
+                        href='/contact-us'
                       >
                         <Button>Book a call</Button>
                       </Link>

@@ -4,6 +4,8 @@ import "./globals.css";
 
 import { Header } from "@/components/header-3";
 import Footer4Col  from "@/components/footer-column";
+import { Toaster } from "react-hot-toast";
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,6 +34,7 @@ export default function RootLayout({
       >
         <Header />
         {children}
+        <Toaster position="top-right" />
         <Footer4Col />
       </body>
     </html>
