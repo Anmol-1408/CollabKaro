@@ -56,6 +56,26 @@
   --color-color-neutral-100: var(----color-neutral-100);
   --color-color-dark: var(----color-dark);
   --color-color-primary: var(----color-primary);
+  @keyframes fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+    }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    }
+  }
+  @keyframes fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+    }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    }
+  }
 }
 
 :root {

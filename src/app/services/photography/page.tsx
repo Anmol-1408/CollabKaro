@@ -1,15 +1,16 @@
+"use client";
 import React from 'react'
 
-import { CinematicHero } from "@/components/cinematic-landing-hero";
+import IntroAnimation from "@/components/scroll-morph-hero";
 
-function webDevelopment() {
+function photography() {
   return (
     <div className="overflow-x-hidden w-full min-h-screen">
-      <CinematicHero />
+      <IntroAnimation />
     </div>
   )
 }
 
-export default webDevelopment
+export default photography
 
 
