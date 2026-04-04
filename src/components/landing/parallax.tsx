@@ -3,6 +3,7 @@ import React from 'react';
 import { cn } from '@/lib/utils';
 import Lenis from '@studio-freight/lenis'
 import { ZoomParallax } from "@/components/zoom-parallax";
+import Image from 'next/image';
 
 function Parallax() {
 
@@ -73,10 +74,13 @@ function Parallax() {
 
                     {/* Right side image */}
                     <div className="relative w-1/2 h-full">
-                        <img
+                        <Image
                             src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&h=900&fit=crop"
                             alt="Modern architecture building"
                             className="h-full w-full object-cover"
+                            fill
+                            sizes="50vw"
+                            unoptimized
                         />
                     </div>
                 </div>

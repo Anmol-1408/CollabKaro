@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { BackgroundPaths } from "@/components/ui/background-paths"
 import Parallax from "@/components/landing/parallax"
 import { CTA } from "@/components/landing/cta";
@@ -8,7 +7,7 @@ export default function Home() {
   return (
     <div className="flex flex-col w-full">
       {/* hero section */}
-      <div className="w-full">
+      <div className="w-full relative">
         <BackgroundPaths title="CollabKaro" />
       </div>
       {/* parallax section */}
@@ -16,7 +15,7 @@ export default function Home() {
         <Parallax />
       </div>
       {/* services section */}
-      <div className="w-full">
+      <div className="w-full" id="services">
         <ServiceOrbit />
       </div>
       {/* cta section */}

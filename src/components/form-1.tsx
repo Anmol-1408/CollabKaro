@@ -3,18 +3,26 @@ import React, { useState } from "react";
 import {
     User,
     Mail,
-    Phone,
-    Building2,
-    MapPin,
-    FileText,
     MessageSquare,
     ArrowRight,
     Loader2,
 } from "lucide-react";
 import toast from "react-hot-toast";
 
+type FormData = {
+    fullName: string;
+    companyName: string;
+    companyAddress: string;
+    email: string;
+    phone: string;
+    subject: string;
+    message: string;
+};
+
+type FormErrors = Partial<Record<keyof FormData, string>>;
+
 export default function Contact() {
-    const [formData, setFormData] = useState({
+    const [formData, setFormData] = useState<FormData>({
         fullName: "",
         companyName: "",
         companyAddress: "",
@@ -24,11 +32,11 @@ export default function Contact() {
         message: "",
     });
 
-    const [errors, setErrors] = useState<any>({});
+    const [errors, setErrors] = useState<FormErrors>({});
     const [loading, setLoading] = useState(false);
 
     const validate = () => {
-        const newErrors: any = {};
+        const newErrors: FormErrors = {};
 
         if (!formData.fullName) newErrors.fullName = "Full name is required";
         if (!formData.email) newErrors.email = "Email is required";
@@ -48,7 +56,7 @@ export default function Contact() {
         });
 
         // clear error on typing
-        setErrors((prev: any) => ({
+        setErrors((prev) => ({
             ...prev,
             [e.target.name]: "",
         }));
@@ -90,7 +98,7 @@ export default function Contact() {
                 subject: "",
                 message: "",
             });
-        } catch (error) {
+        } catch {
             toast.error("Something went wrong");
         } finally {
             setLoading(false);

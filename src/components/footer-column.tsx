@@ -9,40 +9,43 @@ import {
   Twitter,
 } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 const data = {
-  facebookLink: 'https://facebook.com/mvpblocks',
-  instaLink: 'https://instagram.com/mvpblocks',
-  twitterLink: 'https://twitter.com/mvpblocks',
-  githubLink: 'https://github.com/mvpblocks',
-  dribbbleLink: 'https://dribbble.com/mvpblocks',
+  facebookLink: 'https://facebook.com/collabkaro',
+  instaLink: 'https://instagram.com/collabkaro',
+  twitterLink: 'https://twitter.com/collabkaro',
+  githubLink: 'https://github.com/collabkaro',
+  dribbbleLink: 'https://dribbble.com/collabkaro',
   services: {
-    webdev: '/web-development',
-    webdesign: '/web-design',
-    marketing: '/marketing',
-    googleads: '/google-ads',
+    webdev: '/services/web-development',
+    graphicDesign: '/services/graphic-design',
+    socialMedia: '/services/social-media-marketing',
+    offlineMarketing: '/services/offline-marketing',
+    photography: '/services/photography-videography',
   },
   about: {
-    history: '/company-history',
-    team: '/meet-the-team',
-    handbook: '/employee-handbook',
-    careers: '/careers',
+    overview: '/about-us',
+    services: '/#services',
+    contact: '/contact-us',
+    home: '/',
   },
   help: {
-    faqs: '/faqs',
-    support: '/support',
-    livechat: '/live-chat',
+    consultation: '/contact-us',
+    support: '/contact-us',
+    projectBrief: '/contact-us',
   },
   contact: {
-    email: 'hello@mvpblocks.com',
+    email: 'hello@collabkaro.com',
     phone: '+91 8637373116',
     address: 'Delhi, India',
+    mapUrl: 'https://maps.google.com/?q=Delhi,+India',
   },
   company: {
-    name: 'Mvpblocks',
+    name: 'CollabKaro',
     description:
-      'Building beautiful and functional web experiences with modern technologies. We help startups and businesses create their digital presence.',
-    logo: '/logo.webp',
+      'CollabKaro is a creative growth agency helping brands scale with web development, graphic design, social media, offline marketing, and visual storytelling.',
+    logo: '/globe.svg',
   },
 };
 
@@ -55,42 +58,45 @@ const socialLinks = [
 ];
 
 const aboutLinks = [
-  { text: 'Company History', href: data.about.history },
-  { text: 'Meet the Team', href: data.about.team },
-  { text: 'Employee Handbook', href: data.about.handbook },
-  { text: 'Careers', href: data.about.careers },
+  { text: 'About CollabKaro', href: data.about.overview },
+  { text: 'Our Services', href: data.about.services },
+  { text: 'Contact Team', href: data.about.contact },
+  { text: 'Home', href: data.about.home },
 ];
 
 const serviceLinks = [
   { text: 'Web Development', href: data.services.webdev },
-  { text: 'Web Design', href: data.services.webdesign },
-  { text: 'Marketing', href: data.services.marketing },
-  { text: 'Google Ads', href: data.services.googleads },
+  { text: 'Graphic Design', href: data.services.graphicDesign },
+  { text: 'Social Media Marketing', href: data.services.socialMedia },
+  { text: 'Offline Marketing', href: data.services.offlineMarketing },
+  { text: 'Photography & Videography', href: data.services.photography },
 ];
 
 const helpfulLinks = [
-  { text: 'FAQs', href: data.help.faqs },
+  { text: 'Book Consultation', href: data.help.consultation },
   { text: 'Support', href: data.help.support },
-  { text: 'Live Chat', href: data.help.livechat, hasIndicator: true },
+  { text: 'Submit Project Brief', href: data.help.projectBrief, hasIndicator: true },
 ];
 
 const contactInfo = [
-  { icon: Mail, text: data.contact.email },
-  { icon: Phone, text: data.contact.phone },
-  { icon: MapPin, text: data.contact.address, isAddress: true },
+  { icon: Mail, text: data.contact.email, href: `mailto:${data.contact.email}` },
+  { icon: Phone, text: data.contact.phone, href: `tel:${data.contact.phone.replace(/\s+/g, '')}` },
+  { icon: MapPin, text: data.contact.address, href: data.contact.mapUrl, isAddress: true },
 ];
 
 export default function Footer4Col() {
   return (
     <footer className="bg-secondary dark:bg-secondary/20 mt-16 w-full place-self-end rounded-t-xl">
-      <div className="mx-auto max-w-screen-xl px-4 pt-16 pb-6 sm:px-6 lg:px-8 lg:pt-24">
+      <div className="mx-auto max-w-7xl px-4 pt-16 pb-6 sm:px-6 lg:px-8 lg:pt-24">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div>
             <div className="text-primary flex justify-center gap-2 sm:justify-start">
-              <img
+              <Image
                 src={data.company.logo || '/placeholder.svg'}
                 alt="logo"
                 className="h-8 w-8 rounded-full"
+                width={32}
+                height={32}
               />
               <span className="text-2xl font-semibold">
                 {data.company.name}
@@ -180,11 +186,11 @@ export default function Footer4Col() {
             <div className="text-center sm:text-left">
               <p className="text-lg font-medium">Contact Us</p>
               <ul className="mt-8 space-y-4 text-sm">
-                {contactInfo.map(({ icon: Icon, text, isAddress }) => (
+                {contactInfo.map(({ icon: Icon, text, href, isAddress }) => (
                   <li key={text}>
                     <a
                       className="flex items-center justify-center gap-1.5 sm:justify-start"
-                      href="#"
+                      href={href}
                     >
                       <Icon className="text-primary size-5 shrink-0 shadow-sm" />
                       {isAddress ? (
@@ -211,7 +217,7 @@ export default function Footer4Col() {
             </p>
 
             <p className="text-secondary-foreground/70 mt-4 text-sm transition sm:order-first sm:mt-0">
-              &copy; 2025 {data.company.name}
+              &copy; 2026 {data.company.name}
             </p>
           </div>
         </div>

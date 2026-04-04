@@ -15,10 +15,6 @@ import {
 } from '@/components/ui/navigation-menu';
 import { LucideIcon } from 'lucide-react';
 import {
-	CodeIcon,
-	GlobeIcon,
-	LayersIcon,
-	UserPlusIcon,
 	Users,
 	Star,
 	FileText,
@@ -27,8 +23,6 @@ import {
 	Handshake,
 	Leaf,
 	HelpCircle,
-	BarChart,
-	PlugIcon,
 	Globe,
   PenTool,
   Camera,
@@ -61,14 +55,14 @@ export function Header() {
 	return (
 		<header
 			className={cn('sticky top-0 z-50 w-full border-b border-transparent', {
-				'bg-background/95 supports-[backdrop-filter]:bg-background/50 border-border backdrop-blur-lg':
+				'bg-background/95 supports-backdrop-filter:bg-background/50 border-border backdrop-blur-lg':
 					scrolled,
 			})}
 		>
 			<nav className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between px-4">
 				<div className="flex items-center gap-5">
 					<Link href="/" className="hover:bg-accent rounded-md p-2">
-						<WordmarkIcon className="h-4" />
+						<WordmarkIcon />
 					</Link>
 					<NavigationMenu className="hidden md:flex">
 						<NavigationMenuList>
@@ -119,17 +113,15 @@ export function Header() {
 									</div>
 								</NavigationMenuContent>
 							</NavigationMenuItem>
-							<NavigationMenuLink className="px-4" asChild>
-								<Link href="#" className="hover:bg-accent rounded-md p-2">
-									Pricing
-								</Link>
-							</NavigationMenuLink>
+							{/* <NavigationMenuLink className="px-4" asChild>
+								
+							</NavigationMenuLink> */}
 						</NavigationMenuList>
 					</NavigationMenu>
 				</div>
 				<div className="hidden items-center gap-2 md:flex">
 					{/* <Button variant="outline">Sign In</Button> */}
-					<Link href='/contact-us' className='rounded-md h-10 px-4 py-2 bg-primary text-primary-foreground hover:bg-primary/90'>Get Started</Link>
+					<Link href='/contact-us' className='rounded-md h-10 px-4 py-2 bg-primary text-primary-foreground hover:bg-primary/90'>Contact Us</Link>
 				</div>
 				<Button
 					size="icon"
@@ -181,7 +173,7 @@ function MobileMenu({ open, children, className, ...props }: MobileMenuProps) {
 		<div
 			id="mobile-menu"
 			className={cn(
-				'bg-background/95 supports-[backdrop-filter]:bg-background/50 backdrop-blur-lg',
+				'bg-background/95 supports-backdrop-filter:bg-background/50 backdrop-blur-lg',
 				'fixed top-14 right-0 bottom-0 left-0 z-40 flex flex-col overflow-hidden border-y md:hidden',
 			)}
 		>
@@ -328,7 +320,7 @@ function useScroll(threshold: number) {
 }
 
 
-const WordmarkIcon = (props: React.ComponentProps<"p">) => (
+const WordmarkIcon = () => (
   <p>CollabKaro</p>
 );
 

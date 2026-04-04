@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { motion, useTransform, useSpring, useMotionValue } from "framer-motion";
+import Image from "next/image";
 
 // --- Utility ---
 // function cn(...inputs: ClassValue[]) {
@@ -14,8 +15,6 @@ export type AnimationPhase = "scatter" | "line" | "circle" | "bottom-strip";
 interface FlipCardProps {
     src: string;
     index: number;
-    total: number;
-    phase: AnimationPhase;
     target: { x: number; y: number; rotation: number; scale: number; opacity: number };
 }
 
@@ -26,8 +25,6 @@ const IMG_HEIGHT = 85; // Reduced from 140
 function FlipCard({
     src,
     index,
-    total,
-    phase,
     target,
 }: FlipCardProps) {
     return (
@@ -67,10 +64,13 @@ function FlipCard({
                     className="absolute inset-0 h-full w-full overflow-hidden rounded-xl shadow-lg bg-gray-200"
                     style={{ backfaceVisibility: "hidden" }}
                 >
-                    <img
+                    <Image
                         src={src}
                         alt={`hero-${index}`}
                         className="h-full w-full object-cover"
+                        width={IMG_WIDTH}
+                        height={IMG_HEIGHT}
+                        unoptimized
                     />
                     <div className="absolute inset-0 bg-black/10 transition-colors group-hover:bg-transparent" />
                 </div>
@@ -120,6 +120,11 @@ const IMAGES = [
 
 // Helper for linear interpolation
 const lerp = (start: number, end: number, t: number) => start * (1 - t) + end * t;
+
+const seededRandom = (seed: number) => {
+    const x = Math.sin(seed) * 10000;
+    return x - Math.floor(x);
+};
 
 export default function IntroAnimation() {
     const [introPhase, setIntroPhase] = useState<AnimationPhase>("scatter");
@@ -235,10 +240,10 @@ export default function IntroAnimation() {
 
     // --- Random Scatter Positions ---
     const scatterPositions = useMemo(() => {
-        return IMAGES.map(() => ({
-            x: (Math.random() - 0.5) * 1500,
-            y: (Math.random() - 0.5) * 1000,
-            rotation: (Math.random() - 0.5) * 180,
+        return IMAGES.map((_, idx) => ({
+            x: (seededRandom(idx + 1) - 0.5) * 1500,
+            y: (seededRandom(idx + 101) - 0.5) * 1000,
+            rotation: (seededRandom(idx + 1001) - 0.5) * 180,
             scale: 0.6,
             opacity: 0,
         }));
@@ -400,8 +405,6 @@ export default function IntroAnimation() {
                                 key={i}
                                 src={src}
                                 index={i}
-                                total={TOTAL_IMAGES}
-                                phase={introPhase} // Pass intro phase for initial animations
                                 target={target}
                             />
                         );
